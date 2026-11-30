@@ -7,4 +7,6 @@ sources:
 
     tables:
       - name: raw_transactions
+
+      - name: customers
       
