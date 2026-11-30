@@ -1,0 +1,11 @@
+CUSTOMER_ID,CUSTOMER_NAME,EMAIL,PHONE,CITY,STATE,UPDATED_AT
+101,Arun Kumar,arun.kumar@example.com,9876543210,Chennai,Tamil Nadu,2026-11-30 10:00:00
+102,Ravi Sharma,ravi.sharma@example.com,9876543211,Mumbai,Maharashtra,2026-11-30 10:00:00
+103,Kumar Raj,kumar.raj@example.com,9876543212,Bengaluru,Karnataka,2026-11-30 10:00:00
+104,Priya Nair,priya.nair@example.com,9876543213,Kochi,Kerala,2026-11-30 10:00:00
+105,Anita Patel,anita.patel@example.com,9876543214,Ahmedabad,Gujarat,2026-11-30 10:00:00
+106,Vikram Singh,vikram.singh@example.com,9876543215,Jaipur,Rajasthan,2026-11-30 10:00:00
+107,Meena Iyer,meena.iyer@example.com,9876543216,Coimbatore,Tamil Nadu,2026-11-30 10:00:00
+108,Suresh Reddy,suresh.reddy@example.com,9876543217,Hyderabad,Telangana,2026-11-30 10:00:00
+109,Neha Verma,neha.verma@example.com,9876543218,Delhi,Delhi,2026-11-30 10:00:00
+110,Farhan Ali,farhan.ali@example.com,9876543219,Pune,Maharashtra,2026-11-30 10:00:00

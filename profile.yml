@@ -1,0 +1,38 @@
+
+user:
+  target: dev
+
+  outputs:
+
+    dev:
+      type: snowflake
+      account: "{{ env_var('DBT_ACCOUNT') }}"
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      role: BANKER_ROLE
+      database: BANK_DB
+      warehouse: WH_BANKER
+      schema: BRONZE
+      threads: 4
+
+    qa:
+      type: snowflake
+      account: "{{ env_var('DBT_ACCOUNT') }}"
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      role: BANKER_ROLE
+      database: BANK_DB
+      warehouse: WH_BANKER
+      schema: SILVER
+      threads: 4
+
+    prod:
+      type: snowflake
+      account: "{{ env_var('DBT_ACCOUNT') }}"
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      role: BANKER_ROLE
+      database: BANK_DB
+      warehouse: WH_BANKER
+      schema: GOLD
+      threads: 8
