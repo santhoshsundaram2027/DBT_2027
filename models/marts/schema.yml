@@ -1,20 +1,54 @@
 version: 2
 
 models:
-  - name: fct_transactions
-
+  - name: stg_bank_customers
+    
     columns:
-      - name: transaction_id
+      - name: CUSTOMER_ID
         data_tests:
-        - unique
-        - not_null
-      
-      - name: customer_id
+          - unique
+          - not_null
+
+      - name: EMAIL
         data_tests:
           - not_null
-          
-          
-      - name: amount
+
+  - name: stg_bank_accounts
+    columns:
+      - name: ACCOUNT_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: CUSTOMER_ID
         data_tests:
           - not_null
-          
+          - relationships:
+              arguments:
+                to: ref('stg_bank_customers')
+                field: CUSTOMER_ID
+
+  - name: int_transactions_dedup
+    columns:
+      - name: TRANSACTION_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: AMOUNT
+        data_tests:
+          - not_null
+
+  - name: stg_bank_loans
+    columns:
+      - name: LOAN_ID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_transaction_channels
+    columns:
+      - name: CHANNEL_ID
+        data_tests:
+          - unique
+          - not_null
