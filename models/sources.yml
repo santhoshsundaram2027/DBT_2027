@@ -1,12 +1,19 @@
 version: 2
 
 sources:
-  - name: raw
-    database: bank_db
-    schema: source
+  - name: banking
+    database: kgb_db
+    schema: raw
 
     tables:
-      - name: raw_transactions
-
-      - name: customers
+      - name: BANK_CUSTOMERS
+      - name: BANK_ACCOUNTS
+      - name: BANK_TRANSACTIONS
+      - name: BANK_BRANCHES
+      - name: BANK_PRODUCTS
+      - name: TRANSACTION_TYPES
+      - name: BANK_CARDS
+      - name: ACCOUNT_BALANCES
+      - name: BANK_LOANS
+      - name: TRANSACTION_CHANNELS
       

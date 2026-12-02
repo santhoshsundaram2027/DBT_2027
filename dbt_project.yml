@@ -3,7 +3,7 @@ name: 'dbt_bank_2027'
 version: '1.0.0'
 config-version: 2
 
-profile: 'default'
+profile: 'user'
 
 model-paths: ["models"]
 analysis-paths: ["analyses"]

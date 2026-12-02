@@ -1,25 +1,40 @@
-{{
-    config (
-             materialized = 'incremental',
-             unique_key = 'Transaction_id',
-             incremental_strategy='merge'
-    )
+
+{{ 
+    config(
+            materialized='incremental',
+            unique_key='TRANSACTION_ID',
+            incremental_strategy='merge'
+          ) 
 }}
 
-select TRANSACTION_ID,
-       CUSTOMER_ID,
-       AMOUNT,
-       TRANSACTION_TYPE,
-       TRANSACTION_DATE,
-       FILE_NAME,
-       LOAD_TIMESTAMP
+SELECT
+    TRANSACTION_ID,
+    CUSTOMER_ID,
+    CUSTOMER_NAME,
+    ACCOUNT_ID,
+    BRANCH_ID,
+    BRANCH_NAME,
+    PRODUCT_ID,
+    PRODUCT_NAME,
+    TRANSACTION_DATE,
+    TRANSACTION_TYPE,
+    TRANSACTION_CHANNEL,
+    AMOUNT,
+    CURRENCY_CODE,
+    DEBIT_CREDIT,
+    TRANSACTION_STATUS
 
-FROM {{ ref('stg_transactions') }}
+FROM {{ ref('int_transaction_details') }}
+
+WHERE TRANSACTION_STATUS IN (
+    'SUCCESS',
+    'FAILED',
+    'REVERSED'
+)
 
 {% if is_incremental() %}
-
-where LOAD_TIMESTAMP > dateadd(
-                               day,-3,current_timestamp()
-                               )
-
+   AND TRANSACTION_DATE >= (
+                             SELECT DATEADD(day, -2, COALESCE(MAX(TRANSACTION_DATE),'1900-01-01'::TIMESTAMP_NTZ ) )
+                             FROM {{ this }}
+                           )
 {% endif %}
